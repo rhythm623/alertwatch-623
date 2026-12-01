@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlertWatch 623</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#080f1c;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+main{
+  max-width:600px;
+  margin:auto;
+  padding:20px;
+}
+header{
+  text-align:center;
+  padding:24px 0;
+}
+.logo{font-size:60px}
+h1{
+  font-size:34px;
+  margin:8px 0;
+}
+h2{color:#9bcaff}
+.tagline{
+  color:#9bcaff;
+  letter-spacing:2px;
+  font-size:13px;
+}
+.card{
+  background:#152238;
+  border:1px solid #344c69;
+  border-radius:16px;
+  padding:18px;
+  margin:15px 0;
+}
+button{
+  width:100%;
+  padding:17px;
+  margin:6px 0;
+  border:0;
+  border-radius:12px;
+  background:#285ca5;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.red{background:#a52b32}
+.gray{background:#34445b}
+.green{color:#70e6a1}
+.muted{color:#aabbd0}
+.warning{
+  background:#382128;
+  border-color:#a52b32;
+}
+#zipDisplay{
+  font-size:42px;
+  font-weight:bold;
+  color:#80caff;
+  margin:8px 0;
+}
+input,textarea{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid #526780;
+  border-radius:10px;
+  background:#0c1525;
+  color:white;
+  font-size:16px;
+}
+textarea{min-height:100px}
+footer{
+  text-align:center;
+  color:#aabbd0;
+  font-size:12px;
+  line-height:1.8;
+  padding:25px 0;
+}
+[hidden]{display:none!important}
+.sticky{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#080f1c;
+  padding:8px 0;
+}
+dialog{
+  background:#152238;
+  color:white;
+  border:2px solid #e04c4c;
+  border-radius:18px;
+  width:90%;
+  max-width:450px;
+  padding:22px;
+}
+dialog::backdrop{
+  background:rgba(0,0,0,.8);
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="logo">🚨</div>
+  <h1>AlertWatch 623</h1>
+  <div class="tagline">
+    STAY ALERT. STAY SAFE.
+  </div>
+</header>
+
+<div class="sticky">
+  <button onclick="showPage('home')">
+    Home Menu
+  </button>
+</div>
+
+<div class="card warning">
+  <strong>DEVELOPMENT PREVIEW</strong>
+  <p>No live emergency alerts or police
+  reporting services are connected.</p>
+  <small>Do not rely on this prototype
+  for emergency information.</small>
+</div>
+
+<section id="home" class="page">
+
+<div class="card">
+  <div class="muted">Current ZIP Code</div>
+  <div id="zipDisplay">-----</div>
+  <p id="locationName">Location not detected</p>
+  <p id="gpsStatus" role="status">
+    GPS tracking is off.
+  </p>
+
+  <button onclick="startTracking()">
+    📍 Start Automatic Location
+  </button>
+
+  <button class="gray" onclick="stopTracking()">
+    Stop Location Tracking
+  </button>
+
+  <input id="manualZip"
+    inputmode="numeric"
+    maxlength="5"
+    placeholder="Enter ZIP code manually">
+
+  <button class="gray" onclick="setManualZip()">
+    Set ZIP Code
+  </button>
+</div>
+
+<button onclick="showPage('alerts')">
+  🚨 View Alerts
+</button>
+
+<button onclick="showDemoAlert()">
+  🔔 Test Alert Pop-Up
+</button>
+
+<button onclick="showPage('report')">
+  🛡️ Report a Possible Sighting
+</button>
+
+<button onclick="showPage('safety')">
+  ⚠️ Safety Guidelines
+</button>
+
+</section>
+
+<section id="alerts" class="page" hidden>
+  <h2>Emergency Alerts</h2>
+  <div class="card">
+    <strong>Official feed not connected</strong>
+    <p>Live alert integration is planned.</p>
+    <p>This does not mean there are
+    no active alerts in your area.</p>
+  </div>
+  <button onclick="showDemoAlert()">
+    Test Demonstration Alert
+  </button>
+</section>
+
+<section id="report" class="page" hidden>
+  <h2>Anonymous Reporting Demo</h2>
+
+  <div class="card warning">
+    <strong>DEMONSTRATION ONLY</strong>
+    <p>No report will be sent to police.
+    Do not enter real personal information.</p>
+  </div>
+
+  <div class="card">
+    <p>Only report when safely parked
+    or traveling as a passenger.</p>
+
+    <label>
+      <input type="checkbox" id="safeCheck"
+        style="width:auto">
+      I am safely parked or a passenger.
+    </label>
+
+    <input id="reportLocation"
+      placeholder="Example sighting location">
+
+    <input id="reportVehicle"
+      placeholder="Example vehicle description">
+
+    <input id="reportPlate"
+      placeholder="Fictional license plate">
+
+    <textarea id="reportNotes"
+      placeholder="Demonstration notes only">
+    </textarea>
+
+    <button class="red" onclick="demoReport()">
+      Test Demo Report
+    </button>
+
+    <p id="reportStatus" role="status"></p>
+  </div>
+</section>
+
+<section id="safety" class="page" hidden>
+  <h2>Safety Guidelines</h2>
+
+  <div class="card">
+    <p>✓ Never chase a suspected vehicle.</p>
+    <p>✓ Never confront anyone.</p>
+    <p>✓ Never use your phone while driving.</p>
+    <p>✓ Report through official police channels.</p>
+    <p>✓ Call 911 when safe if immediate
+    emergency assistance is needed.</p>
+    <p>✓ Follow official emergency alerts.</p>
+    <p>✓ Anonymous reporting depends on
+    the receiving agency.</p>
+  </div>
+</section>
+
+<dialog id="demoDialog">
+  <h2>🚨 DEMO ALERT</h2>
+  <strong>FICTIONAL TRAINING EXAMPLE</strong>
+  <p>This is not a real emergency.</p>
+  <p>Example vehicle: Silver SUV</p>
+  <p>Example plate: DEMO ONLY</p>
+  <p>Never follow or confront a vehicle.</p>
+  <button onclick="openReport()">
+    Test Sighting Report
+  </button>
+  <button class="gray"
+    onclick="document.getElementById('demoDialog').close()">
+    Dismiss
+  </button>
+</dialog>
+
+<footer>
+  AlertWatch 623 — A Project 623 Initiative
+  <br>
+  Made with He[ART]. Built with Passion.
+  <br>
+  Development Preview v0.1.0
+  <br>
+  © 2026 AlertWatch 623
+</footer>
+
+</main>
+
+<script>
+let watchId = null;
+let lastLookup = 0;
+let trackingSession = 0;
+let lookupBusy = false;
+
+const el = id => document.getElementById(id);
+
+function showPage(page){
+  document.querySelectorAll('.page')
+    .forEach(section => {
+      section.hidden = section.id !== page;
+    });
+  window.scrollTo(0,0);
+}
+
+function startTracking(){
+  if(!navigator.geolocation){
+    el('gpsStatus').textContent =
+      'GPS is not supported.';
+    return;
+  }
+
+  if(watchId !== null) return;
+
+  const session = ++trackingSession;
+  lastLookup = 0;
+  lookupBusy = false;
+
+  el('gpsStatus').textContent =
+    'Requesting location permission...';
+
+  watchId = navigator.geolocation.watchPosition(
+    position => updateLocation(position, session),
+    error => {
+      if(session !== trackingSession) return;
+      stopTracking();
+      el('gpsStatus').textContent =
+        'Location unavailable. Use manual ZIP entry or check permissions.';
+    },
+    {
+      enableHighAccuracy:false,
+      maximumAge:15000,
+      timeout:20000
+    }
+  );
+}
+
+async function updateLocation(position, session){
+  if(session !== trackingSession) return;
+
+  el('gpsStatus').textContent =
+    'GPS active — checking ZIP periodically.';
+
+  const now = Date.now();
+
+  if(lookupBusy || now-lastLookup < 30000)
+    return;
+
+  lookupBusy = true;
+  lastLookup = now;
+
+  const lat = position.coords.latitude;
+  const lon = position.coords.longitude;
+
+  try{
+    const url =
+      'https://api.bigdatacloud.net/data/reverse-geocode-client'
+      + '?latitude=' + encodeURIComponent(lat)
+      + '&longitude=' + encodeURIComponent(lon)
+      + '&localityLanguage=en';
+
+    const response = await fetch(url);
+
+    if(!response.ok)
+      throw new Error('Lookup failed');
+
+    const data = await response.json();
+
+    if(session !== trackingSession) return;
+
+    const zip = String(data.postcode || '');
+
+    el('locationName').textContent =
+      [data.city || data.locality,
+       data.principalSubdivision]
+      .filter(Boolean).join(', ')
+      || 'Location detected';
+
+    if(/^\d{5}$/.test(zip)){
+      el('zipDisplay').textContent = zip;
+      el('gpsStatus').textContent =
+        'GPS active — ZIP updated.';
+    }else{
+      el('zipDisplay').textContent = '-----';
+      el('gpsStatus').textContent =
+        'GPS active, but ZIP unavailable. Manual entry is available.';
+    }
+  }catch(error){
+    if(session !== trackingSession) return;
+    el('zipDisplay').textContent = '-----';
+    el('gpsStatus').textContent =
+      'ZIP lookup unavailable. Check your internet connection.';
+  }finally{
+    if(session === trackingSession)
+      lookupBusy = false;
+  }
+}
+
+function stopTracking(){
+  trackingSession++;
+
+  if(watchId !== null){
+    navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+  }
+
+  lookupBusy = false;
+
+  el('gpsStatus').textContent =
+    'GPS tracking off — displayed ZIP may be outdated.';
+}
+
+function setManualZip(){
+  const zip = el('manualZip').value.trim();
+
+  if(!/^\d{5}$/.test(zip)){
+    alert('Please enter a five-digit ZIP code.');
+    return;
+  }
+
+  stopTracking();
+
+  el('zipDisplay').textContent = zip;
+  el('locationName').textContent =
+    'Manually selected ZIP code';
+  el('gpsStatus').textContent =
+    'Manual ZIP mode — automatic tracking off.';
+}
+
+function showDemoAlert(){
+  el('demoDialog').showModal();
+}
+
+function openReport(){
+  el('demoDialog').close();
+  showPage('report');
+}
+
+function demoReport(){
+  if(!el('safeCheck').checked){
+    alert('Please confirm you are safely parked or a passenger.');
+    return;
+  }
+
+  el('reportStatus').textContent =
+    'Demo completed. No report was transmitted.';
+
+  el('reportStatus').className = 'green';
+
+  ['reportLocation','reportVehicle',
+   'reportPlate','reportNotes']
+    .forEach(id => el(id).value = '');
+}
+
+window.addEventListener('pagehide',stopTracking);
+</script>
+
+<div style="text-align:center;color:#aabbd0;
+font-size:12px;padding:15px;">
+Location lookup provided by BigDataCloud.
+GPS coordinates are shared with that service
+when automatic location is enabled.
+</div>
+
+</body>
+</html>
